@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>m2skills — YT 賺錢點子收集庫</title>
+<style>
+  :root {
+    --bg:#0b0d12; --bg2:#0f1218; --panel:#161a22; --panel2:#1b2029;
+    --line:#272d39; --line2:#323a48;
+    --txt:#e8ebf2; --muted:#8b93a3; --faint:#5c6573;
+    --accent:#ff4d4d; --accent2:#ff7a45; --blue:#5aa9ff; --ok:#3ddc84; --warn:#ffc14d;
+    --radius:14px; --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  * { box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    margin:0; color:var(--txt); font-size:14px; line-height:1.5;
+    font-family:"Segoe UI",-apple-system,system-ui,"Microsoft JhengHei",sans-serif;
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(255,77,77,.10), transparent 55%),
+      radial-gradient(1000px 600px at 100% 0%, rgba(90,169,255,.08), transparent 50%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  ::selection { background:rgba(255,122,69,.35); }
+
+  /* ---- header ---- */
+  header {
+    position:sticky; top:0; z-index:20;
+    backdrop-filter:blur(12px);
+    background:linear-gradient(180deg, rgba(11,13,18,.85), rgba(11,13,18,.55));
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner { max-width:1240px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:14px; }
+  .logo {
+    width:40px; height:40px; border-radius:12px; flex:none;
+    display:grid; place-items:center; font-size:20px;
+    background:linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow:0 6px 18px rgba(255,77,77,.35);
+  }
+  .head-txt h1 { font-size:18px; margin:0; letter-spacing:.3px; }
+  .head-txt .sub { color:var(--muted); font-size:12.5px; }
+  .head-spacer { flex:1; }
+  .gh-link { color:var(--muted); font-size:12.5px; text-decoration:none; border:1px solid var(--line); padding:7px 12px; border-radius:99px; transition:.15s; }
+  .gh-link:hover { color:var(--txt); border-color:var(--line2); background:var(--panel); }
+
+  main { max-width:1240px; margin:0 auto; padding:24px; }
+
+  /* ---- stats ---- */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+  .stat-card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; }
+  .stat-card .n { font-size:24px; font-weight:700; line-height:1; }
+  .stat-card .l { color:var(--muted); font-size:12px; margin-top:6px; letter-spacing:.03em; }
+  .stat-card.accent .n { color:var(--accent2); }
+  .stat-card.ok .n { color:var(--ok); }
+  .stat-card.blue .n { color:var(--blue); }
+
+  /* ---- panel ---- */
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:20px; box-shadow:var(--shadow); }
+  .panel-title { display:flex; align-items:center; gap:8px; font-weight:600; margin-bottom:4px; }
+  .panel-title .hint { color:var(--faint); font-weight:400; font-size:12.5px; }
+
+  textarea#input {
+    width:100%; min-height:110px; margin-top:12px; resize:vertical;
+    background:var(--bg2); color:var(--txt); border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; font-family:ui-monospace,Consolas,monospace; font-size:13px; transition:.15s;
+  }
+  textarea#input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(255,77,77,.15); }
+
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  button {
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; border:0;
+    border-radius:10px; padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer;
+    transition:.15s; box-shadow:0 4px 14px rgba(255,77,77,.25);
+  }
+  button:hover { transform:translateY(-1px); box-shadow:0 6px 18px rgba(255,77,77,.35); }
+  button:active { transform:translateY(0); }
+  button.ghost { background:transparent; border:1px solid var(--line2); color:var(--txt); box-shadow:none; font-weight:500; }
+  button.ghost:hover { background:var(--panel2); border-color:var(--muted); transform:none; }
+  .msg { color:var(--muted); font-size:13px; }
+
+  /* ---- table ---- */
+  .table-wrap { overflow-x:auto; border-radius:10px; }
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+  thead th {
+    position:sticky; top:69px; z-index:5;
+    text-align:left; padding:10px 12px; color:var(--muted); font-weight:600; font-size:11px;
+    text-transform:uppercase; letter-spacing:.06em; background:var(--panel2);
+    border-bottom:1px solid var(--line2);
+  }
+  thead th:first-child { border-top-left-radius:10px; }
+  thead th:last-child { border-top-right-radius:10px; }
+  tbody td { padding:12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tbody tr { transition:background .12s; }
+  tbody tr:hover { background:rgba(255,255,255,.02); }
+  tbody tr:last-child td { border-bottom:0; }
+
+  td a { color:var(--blue); text-decoration:none; }
+  td a:hover { text-decoration:underline; }
+  .thumb-wrap { position:relative; width:140px; border-radius:8px; overflow:hidden; display:block; aspect-ratio:16/9; background:var(--bg2); }
+  .thumb { width:100%; height:100%; object-fit:cover; display:block; transition:.2s; }
+  .thumb-wrap:hover .thumb { transform:scale(1.05); }
+  .thumb-wrap::after { content:"▶"; position:absolute; inset:0; display:grid; place-items:center; font-size:22px; color:#fff; opacity:0; background:rgba(0,0,0,.3); transition:.2s; }
+  .thumb-wrap:hover::after { opacity:1; }
+  .vtitle { font-size:12.5px; line-height:1.35; margin-top:7px; font-weight:500; max-width:160px; }
+  .vmeta { color:var(--faint); font-size:11px; margin-top:2px; }
+
+  input.cell, textarea.cell {
+    width:100%; min-width:120px; background:var(--bg2); color:var(--txt);
+    border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:13px; font-family:inherit; transition:.15s;
+  }
+  input.cell:focus, textarea.cell:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(90,169,255,.15); }
+  input.cell::placeholder, textarea.cell::placeholder { color:var(--faint); }
+  textarea.cell { min-height:54px; resize:vertical; }
+  .saved { border-color:var(--ok)!important; box-shadow:0 0 0 3px rgba(61,220,132,.18)!important; }
+
+  select.status {
+    background:var(--bg2); color:var(--txt); border:1px solid var(--line); border-radius:99px;
+    padding:5px 10px; font-size:12px; cursor:pointer; font-family:inherit;
+  }
+  select.status:focus { outline:none; border-color:var(--blue); }
+  .dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+
+  .icon-btn {
+    background:transparent; border:1px solid var(--line); color:var(--muted); box-shadow:none;
+    width:30px; height:30px; padding:0; border-radius:8px; font-size:14px; display:grid; place-items:center;
+  }
+  .icon-btn:hover { background:rgba(255,77,77,.12); border-color:var(--accent); color:var(--accent); transform:none; box-shadow:none; }
+
+  .empty { text-align:center; color:var(--faint); padding:48px 16px; }
+  .empty .big { font-size:34px; margin-bottom:8px; }
+
+  /* ---- modal ---- */
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.66); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:50; padding:20px; }
+  .modal .box { background:var(--panel); border:1px solid var(--line2); border-radius:16px; padding:22px; max-width:780px; width:100%; max-height:84vh; overflow:auto; box-shadow:var(--shadow); }
+  .modal h3 { margin:0; font-size:16px; }
+  .modal .label { font-weight:600; font-size:13px; margin:16px 0 6px; display:block; }
+  .modal pre { white-space:pre-wrap; word-break:break-all; background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:12px; max-height:240px; overflow:auto; margin:0; }
+  .steps { color:var(--muted); font-size:13px; background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .steps b { color:var(--accent2); }
+
+  /* ---- toast ---- */
+  #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+    background:var(--panel2); border:1px solid var(--line2); color:var(--txt); padding:11px 18px;
+    border-radius:12px; font-size:13.5px; box-shadow:var(--shadow); z-index:60; transition:.25s; pointer-events:none; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (max-width:720px) {
+    .stats { grid-template-columns:repeat(2,1fr); }
+    thead th { top:0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="logo">🎬</div>
+    <div class="head-txt">
+      <h1>m2skills</h1>
+      <div class="sub">貼 YouTube 連結 → 存 DB → 分類成「可重拍課程」的賺錢點子 → 餵給 NotebookLM</div>
+    </div>
+    <div class="head-spacer"></div>
+    <a class="gh-link" id="ghLink" href="#" target="_blank">★ GitHub</a>
+  </div>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="stat-card"><div class="n" id="stTotal">0</div><div class="l">收集影片</div></div>
+    <div class="stat-card blue"><div class="n" id="stCat">0</div><div class="l">分類數</div></div>
+    <div class="stat-card ok"><div class="n" id="stAnalyzed">0</div><div class="l">已分析</div></div>
+    <div class="stat-card accent"><div class="n" id="stNew">0</div><div class="l">待處理</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">📥 貼上 YT 連結 <span class="hint">可一次貼一整串 — 支援 watch / youtu.be / shorts / embed / live,自動去重</span></div>
+    <textarea id="input" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/...&#10;https://www.youtube.com/shorts/..."></textarea>
+    <div class="row">
+      <button id="addBtn">＋ 加入收集庫</button>
+      <button class="ghost" id="titleBtn">🏷️ 抓標題</button>
+      <button class="ghost" id="exportBtn">📤 匯出給 NotebookLM</button>
+      <span class="msg" id="addMsg"></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row" style="justify-content:space-between; margin-top:0; margin-bottom:14px;">
+      <div class="panel-title" style="margin-bottom:0">📚 收集庫 <span class="hint" id="count"></span></div>
+      <span class="msg">分類 / 主題 / 賺錢點子 / 課程切入點 直接在表格編輯,離開欄位自動儲存</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:170px">影片</th>
+            <th style="width:130px">分類</th>
+            <th style="min-width:160px">主題</th>
+            <th style="min-width:200px">賺錢點子</th>
+            <th style="min-width:200px">可重拍課程筆記</th>
+            <th style="width:120px">狀態</th>
+            <th style="width:44px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <div class="row" style="justify-content:space-between;margin-top:0">
+      <h3>📤 匯出給 NotebookLM</h3>
+      <button class="ghost" id="modalClose">關閉</button>
+    </div>
+    <div class="steps" style="margin-top:14px">
+      <b>1️⃣</b> 複製下面的影片來源,在 NotebookLM 用「網站 / YouTube」逐一加入 Sources。<br>
+      <b>2️⃣</b> 把分析 Prompt 貼到 NotebookLM 對話框,讓它幫你拆主題與賺錢點子。
+    </div>
+    <span class="label">影片來源 (<span id="srcCount">0</span>)</span>
+    <pre id="sources"></pre>
+    <span class="label">分析 Prompt</span>
+    <pre id="prompt"></pre>
+    <div class="row">
+      <button id="copySrc">複製來源</button>
+      <button class="ghost" id="copyPrompt">複製 Prompt</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const STATUS = { new:{l:'待處理',c:'#ffc14d'}, analyzing:{l:'分析中',c:'#5aa9ff'}, analyzed:{l:'已分析',c:'#3ddc84'} };
+
+async function api(path, opts) {
+  const res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+  return res.json();
+}
+function esc(s) { return (s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+let toastTimer;
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200);
+}
+
+let saveTimers = {};
+function autosave(id, field, el) {
+  clearTimeout(saveTimers[id + field]);
+  saveTimers[id + field] = setTimeout(async () => {
+    await api('/api/videos/' + id, { method: 'PATCH', body: JSON.stringify({ [field]: el.value }) });
+    el.classList.add('saved');
+    setTimeout(() => el.classList.remove('saved'), 700);
+  }, 600);
+}
+
+function renderStats(videos) {
+  const cats = new Set(videos.map(v => (v.category || '').trim()).filter(Boolean));
+  $('stTotal').textContent = videos.length;
+  $('stCat').textContent = cats.size;
+  $('stAnalyzed').textContent = videos.filter(v => v.status === 'analyzed').length;
+  $('stNew').textContent = videos.filter(v => v.status !== 'analyzed').length;
+}
+
+function statusSelect(v) {
+  const opts = Object.entries(STATUS).map(([k, s]) =>
+    `<option value="${k}" ${v.status === k ? 'selected' : ''}>${s.l}</option>`).join('');
+  const c = (STATUS[v.status] || STATUS.new).c;
+  return `<span class="dot" style="background:${c}"></span><select class="status" data-f="status">${opts}</select>`;
+}
+
+function render(videos) {
+  renderStats(videos);
+  $('count').textContent = `(${videos.length})`;
+  if (!videos.length) {
+    $('tbody').innerHTML = `<tr><td colspan="7"><div class="empty"><div class="big">🍿</div>還沒有影片,貼幾個 YouTube 連結上去吧!</div></td></tr>`;
+    return;
+  }
+  $('tbody').innerHTML = videos.map(v => `
+    <tr data-id="${v.id}">
+      <td>
+        <a class="thumb-wrap" href="${v.url}" target="_blank">
+          <img class="thumb" src="https://i.ytimg.com/vi/${v.video_id}/mqdefault.jpg" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <div class="vtitle">${v.title ? esc(v.title) : '<span class="msg">（未抓標題）</span>'}</div>
+        ${v.channel ? `<div class="vmeta">📺 ${esc(v.channel)}</div>` : ''}
+        <a class="vmeta" href="${v.url}" target="_blank">↗ ${v.video_id}</a>
+      </td>
+      <td><input class="cell" value="${esc(v.category)}" data-f="category" placeholder="投資 / AI / 副業…"></td>
+      <td><input class="cell" value="${esc(v.topic)}" data-f="topic" placeholder="影片主題"></td>
+      <td><textarea class="cell" data-f="money_idea" placeholder="這支影片代表的商業模式…">${esc(v.money_idea)}</textarea></td>
+      <td><textarea class="cell" data-f="course_note" placeholder="重拍成課程的切入點 / 大綱…">${esc(v.course_note)}</textarea></td>
+      <td>${statusSelect(v)}</td>
+      <td><button class="icon-btn" data-del title="刪除">✕</button></td>
+    </tr>`).join('');
+
+  $('tbody').querySelectorAll('input.cell, textarea.cell').forEach(el => {
+    const id = el.closest('tr').dataset.id;
+    el.addEventListener('input', () => autosave(id, el.dataset.f, el));
+  });
+  $('tbody').querySelectorAll('select.status').forEach(el => {
+    el.addEventListener('change', async () => {
+      const tr = el.closest('tr');
+      await api('/api/videos/' + tr.dataset.id, { method: 'PATCH', body: JSON.stringify({ status: el.value }) });
+      tr.querySelector('.dot').style.background = (STATUS[el.value] || STATUS.new).c;
+      load();
+    });
+  });
+  $('tbody').querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.closest('tr').dataset.id;
+      await api('/api/videos/' + id, { method: 'DELETE' });
+      toast('已刪除');
+      load();
+    });
+  });
+}
+
+async function load() {
+  const { videos } = await api('/api/videos');
+  render(videos);
+}
+
+$('addBtn').addEventListener('click', async () => {
+  const text = $('input').value;
+  if (!text.trim()) return toast('先貼一些連結吧');
+  $('addMsg').textContent = '加入中…';
+  const r = await api('/api/videos', { method: 'POST', body: JSON.stringify({ text }) });
+  $('addMsg').textContent = `解析 ${r.total} 筆 → 新增 ${r.added}、重複 ${r.duplicate}`;
+  $('input').value = '';
+  render(r.videos);
+  toast(`新增 ${r.added} 筆${r.duplicate ? `,略過重複 ${r.duplicate} 筆` : ''}`);
+});
+
+$('titleBtn').addEventListener('click', async () => {
+  $('addMsg').textContent = '抓標題中…';
+  const r = await api('/api/fetch-titles', { method: 'POST' });
+  $('addMsg').textContent = `抓標題完成:檢查 ${r.checked} 筆、補上 ${r.filled} 筆`;
+  render(r.videos);
+  toast(`補上 ${r.filled} 個標題`);
+});
+
+$('exportBtn').addEventListener('click', async () => {
+  const r = await api('/api/export/notebooklm');
+  $('srcCount').textContent = r.count;
+  $('sources').textContent = r.sources || '(尚無影片)';
+  $('prompt').textContent = r.prompt;
+  $('modal').style.display = 'flex';
+});
+
+$('modalClose').addEventListener('click', () => $('modal').style.display = 'none');
+$('modal').addEventListener('click', (e) => { if (e.target === $('modal')) $('modal').style.display = 'none'; });
+$('copySrc').addEventListener('click', () => { navigator.clipboard.writeText($('sources').textContent); toast('已複製來源'); });
+$('copyPrompt').addEventListener('click', () => { navigator.clipboard.writeText($('prompt').textContent); toast('已複製 Prompt'); });
+
+load();
+</script>
+</body>
+</html>

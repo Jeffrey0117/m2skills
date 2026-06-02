@@ -1,0 +1,13 @@
+{
+  "name": "m2skills",
+  "version": "0.1.0",
+  "description": "Collect YouTube links, store in DB, classify into money-making ideas re-shootable as courses, feed to NotebookLM.",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
